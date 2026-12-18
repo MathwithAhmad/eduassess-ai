@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d35d5">
+<title>EduAssess AI | منشئ برومبتات أوراق العمل والتقييم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7138d5;--purple2:#a33de2;--blue:#3478ed;--teal:#18b9b0;--coral:#ff826f;--ink:#20245b;--muted:#68708e;--line:#e2e5fb;--surface:#fff;--bg:#f4f6ff;--shadow:0 12px 30px rgba(79,74,170,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 5%,#dff7ff 0,transparent 24%),radial-gradient(circle at 92% 0%,#f1dcff 0,transparent 26%),linear-gradient(135deg,#f7f8ff,#eef3ff);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.top{padding:22px clamp(16px,4vw,56px);background:linear-gradient(110deg,#e8faff,#f7edff 55%,#e7e9ff);border-bottom:1px solid #e6e4ff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:14px}.logo{width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#fff,#e7e9ff);box-shadow:0 7px 18px #8b7ee044;display:grid;place-items:center;font-size:34px}.brand h1{margin:0;font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-1px;color:#28216e}.brand h1 span{background:linear-gradient(90deg,#8536dc,#337be9);color:transparent;background-clip:text}.brand p{margin:0;color:#555e88;font-size:13px;font-weight:700}.tagline{text-align:left;color:#343477;font-weight:800;font-size:18px}.tagline small{display:block;color:#7480a7;font-size:12px;font-weight:600}
+.shell{max-width:1500px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns: minmax(0,1.75fr) minmax(330px,.9fr);gap:20px}.main{min-width:0}.section,.prompt-card,.help-card{background:rgba(255,255,255,.94);border:1px solid #e4e6fb;border-radius:22px;box-shadow:var(--shadow);padding:19px;margin-bottom:17px}.section-head{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:18px;font-weight:900}.num{width:31px;height:31px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--purple2),var(--blue));box-shadow:0 4px 10px #8554db55;font-size:15px;flex:none}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field{min-width:0}.field.wide{grid-column:span 2}.field.full{grid-column:1/-1}label{display:block;font-weight:800;font-size:13px;margin:0 0 6px;color:#33376d}.required{color:#ef5c69}input,select,textarea{width:100%;border:1.5px solid #dfe3fa;background:#fbfcff;border-radius:12px;padding:10px 12px;color:#292d60;outline:none;transition:.2s}input:focus,select:focus,textarea:focus{border-color:#9670ed;box-shadow:0 0 0 3px #9b7bec20}textarea{resize:vertical;min-height:82px}.hint{font-size:11px;color:#7b82a1;margin-top:5px}.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.tile{border:1.5px solid #dfe3fb;border-radius:15px;background:linear-gradient(150deg,#fff,#f7f8ff);padding:12px 7px;text-align:center;min-height:92px;color:#34366c;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.18s}.tile .ico{font-size:26px}.tile small{font-size:11px}.tile.active{border-color:#9b55e9;background:linear-gradient(145deg,#f9efff,#edf4ff);box-shadow:0 0 0 2px #a75be922;color:#702dcc}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}.check{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;color:#3c426e;cursor:pointer}.check input{width:17px;height:17px;margin:2px 0 0;accent-color:#7b3ee0;flex:none}.subgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.bloom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bloom label{margin:0;border:1px solid var(--line);border-radius:11px;padding:8px;background:#fafaff;font-size:12px;display:flex;align-items:center;gap:6px}.bloom input{width:15px;height:15px;accent-color:#753bd7}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.upload{border:1.5px dashed #9d87eb;border-radius:13px;padding:13px;background:#faf8ff;text-align:center;color:#6442bd;font-weight:800;font-size:13px}.upload input{display:none}.side{position:sticky;top:16px;align-self:start}.prompt-card{padding:0;overflow:hidden}.prompt-head{padding:16px 18px;background:linear-gradient(110deg,#8438df,#4d65e8,#19a9c2);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}.prompt-head h2{margin:0;font-size:19px}.status{background:#ffffff25;border:1px solid #ffffff50;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}.prompt-body{padding:15px}.prompt-output{min-height:370px;max-height:58vh;overflow:auto;white-space:pre-wrap;line-height:1.85;font-size:13px;color:#292d59;background:linear-gradient(145deg,#fcfcff,#f6f8ff);border:1px solid #dfe3fb;border-radius:15px;padding:15px}.actions{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:8px;margin-top:12px}.btn{border:0;border-radius:13px;padding:11px 10px;font-weight:900;font-size:13px}.primary{color:#fff;background:linear-gradient(110deg,#a23cde,#633edb,#377eea);box-shadow:0 6px 14px #7849d944}.secondary{background:#f1f3ff;color:#403b91;border:1px solid #dce0fa}.tertiary{background:#fff2ef;color:#d45b53;border:1px solid #ffddd7}.tools{padding:16px}.tools h3{margin:0 0 12px;font-size:16px}.ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.ai{border:1px solid #e1e3f9;border-radius:12px;padding:11px 4px;text-align:center;background:#fff;font-size:11px;font-weight:800;color:#34366d}.ai b{display:block;font-size:23px}.help-card{font-size:12px;color:#69708f;line-height:1.8}.footer{text-align:center;padding:10px 15px 28px;color:#77809e;font-size:12px}.footer a{color:#6f3bc9;text-decoration:none;font-weight:800}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#25245f;color:#fff;padding:11px 18px;border-radius:12px;box-shadow:var(--shadow);transition:.25s;z-index:5}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.muted{color:#7d83a0;font-size:12px}
+@media(max-width:1050px){.shell{grid-template-columns:1fr}.side{position:static}.prompt-output{min-height:260px;max-height:none}.tagline{display:none}}
+@media(max-width:700px){.top{padding:16px}.brand{gap:9px}.logo{width:49px;height:49px;font-size:27px}.brand p{font-size:11px}.shell{padding:0 10px;margin:13px auto}.section{padding:14px;border-radius:17px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field.wide{grid-column:span 2}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.subgrid{grid-template-columns:1fr}.bloom{grid-template-columns:repeat(2,1fr)}.switches{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.actions .tertiary{grid-column:1/-1}.ai-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.settings{grid-template-columns:1fr}.options{grid-template-columns:1fr}.brand h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">📝</div><div><h1>EduAssess <span>AI</span></h1><p>منشئ برومبتات أوراق العمل والتقييم الذكي</p></div></div>
+ <div class="tagline">من محتوى الدرس إلى تقييم تعليمي احترافي ✨<small>أداة مجانية للمعلمين — بدون API أو اشتراك</small></div>
+</header>
+<div class="shell">
+<main class="main">
+ <section class="section">
+  <h2 class="section-head"><span class="num">1</span> بيانات الدرس</h2>
+  <div class="fields">
+   <div class="field"><label>المادة الدراسية</label><select id="subject"><option>الرياضيات</option><option>العلوم</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>الدراسات الاجتماعية</option><option>التكنولوجيا</option><option>التربية</option><option>أخرى</option></select></div>
+   <div class="field"><label>المرحلة الدراسية</label><select id="stage"><option>المرحلة الابتدائية</option><option>المرحلة المتوسطة</option><option>المرحلة الثانوية</option><option>التعليم الجامعي</option><option>أخرى</option></select></div>
+   <div class="field"><label>الصف الدراسي</label><select id="grade"><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option selected>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option><option>الصف العاشر</option><option>الصف الحادي عشر</option><option>الصف الثاني عشر</option><option>مستوى آخر</option></select></div>
+   <div class="field wide"><label>عنوان الدرس <span class="required">*</span></label><input id="lesson" placeholder="مثال: جمع وطرح الكسور"></div>
+   <div class="field"><label>لغة ورقة العمل</label><select id="language"><option>العربية</option><option>الإنجليزية</option><option>الفرنسية</option><option>ثنائية اللغة (عربي / إنجليزي)</option><option>لغة أخرى</option></select></div>
+   <div class="field"><label>مستوى الطلاب</label><select id="level"><option>مبتدئ</option><option selected>متوسط</option><option>متقدم</option><option>مستويات متفاوتة (متمايز)</option></select></div>
+   <div class="field full"><label>الأهداف التعليمية (اختياري)</label><textarea id="objectives" placeholder="اكتب ما يُتوقع من الطالب أن يتعلمه أو يتقنه بنهاية الدرس..."></textarea></div>
+   <div class="field full"><label>ملاحظات أو تعليمات إضافية (اختياري)</label><textarea id="notes" placeholder="أي متطلبات خاصة، سياق محلي، أو تعليمات تريد من الذكاء الاصطناعي مراعاتها..."></textarea></div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-head"><span class="num">2</span> نوع التقييم</h2>
+  <div class="tiles" id="assessmentTiles">
+   <button class="tile active" data-value="ورقة عمل"><span class="ico">📄</span>ورقة عمل</button>
+   <button class="tile" data-value="اختبار قصير"><span class="ico">📋</span>اختبار قصير</button>
+   <button class="tile" data-value="ورقة مراجعة شاملة"><span class="ico">📚</span>مراجعة شاملة</button>
+   <button class="tile" data-value="تقييم تشخيصي"><span class="ico">🔎</span>تقييم تشخيصي</button>
+   <button class="tile" data-value="تقييم تكويني"><span class="ico">🌱</span>تقييم تكويني</button>
+   <button class="tile" data-value="اختبار نهائي"><span class="ico">🏆</span>اختبار نهائي</button>
+  </div>
+ </section>
+ <section class="section">
+  <div class="subgrid">
+   <div>
+    <h2 class="section-head"><span class="num">3</span> أنواع الأسئلة</h2>
+    <div class="options" id="questionTypes">
+     <label class="check"><input type="checkbox" value="اختيار من متعدد" checked> اختيار من متعدد</label>
+     <label class="check"><input type="checkbox" value="إجابة قصيرة"> إجابة قصيرة</label>
+     <label class="check"><input type="checkbox" value="صح أو خطأ" checked> صح أو خطأ</label>
+     <label class="check"><input type="checkbox" value="حل المسائل" checked> حل المسائل</label>
+     <label class="check"><input type="checkbox" value="المطابقة"> المطابقة</label>
+     <label class="check"><input type="checkbox" value="ترتيب وتسلسل"> ترتيب وتسلسل</label>
+     <label class="check"><input type="checkbox" value="إكمال الفراغات" checked> إكمال الفراغات</label>
+     <label class="check"><input type="checkbox" value="تسمية أجزاء رسم"> تسمية أجزاء رسم</label>
+     <label class="check"><input type="checkbox" value="إجابة قصيرة موسعة"> إجابة موسعة</label>
+     <label class="check"><input type="checkbox" value="فهم المقروء"> فهم المقروء</label>
+     <label class="check"><input type="checkbox" value="تفكير ناقد"> تفكير ناقد</label>
+     <label class="check"><input type="checkbox" value="أسئلة مفتوحة"> أسئلة مفتوحة</label>
+    </div>
+   </div>
+   <div>
+    <h2 class="section-head"><span class="num">4</span> المستويات المعرفية <span class="muted">(تصنيف بلوم)</span></h2>
+    <div class="bloom">
+     <label><input type="checkbox" value="التذكر" checked> التذكر</label><label><input type="checkbox" value="الفهم" checked> الفهم</label>
+     <label><input type="checkbox" value="التطبيق" checked> التطبيق</label><label><input type="checkbox" value="التحليل"> التحليل</label>
+     <label><input type="checkbox" value="التقييم"> التقييم</label><label><input type="checkbox" value="الإبداع"> الإبداع</label>
+    </div>
+    <p class="hint">اختر المستويات التي تريد قياسها في التقييم.</p>
+   </div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-head"><span class="num">5</span> إعدادات الورقة</h2>
+  <div class="settings">
+   <div class="field"><label>عدد الأسئلة</label><input id="count" type="number" min="1" max="100" value="10"></div>
+   <div class="field"><label>العلامة الكلية</label><input id="marks" type="number" min="1" max="500" value="20"></div>
+   <div class="field"><label>مستوى الصعوبة</label><select id="difficulty"><option>سهل</option><option selected>متوسط</option><option>صعب</option><option>متدرج من السهل إلى الصعب</option></select></div>
+   <div class="field"><label>تنسيق الصفحة</label><select id="paper"><option>A4 عمودي</option><option>A4 أفقي</option><option>Letter عمودي</option></select></div>
+   <div class="field"><label>نمط التصميم</label><select id="style"><option>أبيض وأسود للطباعة</option><option>ألوان تعليمية هادئة</option><option>تصميم بسيط واحترافي</option></select></div>
+   <div class="field"><label>مستوى التفصيل</label><select id="detail"><option>مختصر وواضح</option><option selected>متوازن</option><option>مفصل وشامل</option></select></div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-head"><span class="num">6</span> خيارات إضافية</h2>
+  <div class="switches">
+   <label class="check"><input type="checkbox" id="answerKey" checked> تضمين نموذج إجابة منفصل</label>
+   <label class="check"><input type="checkbox" id="solutions" checked> إضافة حلول مشروحة للمسائل</label>
+   <label class="check"><input type="checkbox" id="rubric"> إضافة سلّم تصحيح (Rubric)</label>
+   <label class="check"><input type="checkbox" id="differentiate" checked> مراعاة الفروق الفردية</label>
+   <label class="check"><input type="checkbox" id="h具体"> تضمين أسئلة تفكير عليا (HOTS)</label>
+   <label class="check"><input type="checkbox" id="graphics" checked> إضافة رسوم ومخططات عند الحاجة</label>
+   <label class="check"><input type="checkbox" id="studentInfo" checked> حقول اسم الطالب والصف والتاريخ</label>
+   <label class="check"><input type="checkbox" id="pageNumbers" checked> ترقيم الصفحات وتعليمات واضحة</label>
+   <label class="check"><input type="checkbox" id="noDuplicates" checked> تجنب تكرار الأسئلة</label>
+   <label class="check"><input type="checkbox" id="alignObjectives" checked> ربط الأسئلة بالأهداف التعليمية</label>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-head"><span class="num">7</span> مصدر المحتوى <span class="muted">(اختياري)</span></h2>
+  <div class="field full"><label>ألصق محتوى الدرس أو مقتطفاً منه</label><textarea id="source" style="min-height:115px" placeholder="ألصق هنا نص الدرس أو المفاهيم والقواعد التي يجب أن يعتمد عليها التقييم..."></textarea><p class="hint">يمكنك أيضاً إرفاق ملف PDF أو Word مباشرةً في محادثة أداة الذكاء الاصطناعي بعد نسخ البرومبت. هذه الصفحة لا ترفع الملفات ولا تعالجها.</p></div>
+ </section>
+</main>
+<aside class="side">
+ <section class="prompt-card">
+  <div class="prompt-head"><h2>✨ البرومبت الجاهز</h2><span class="status" id="status">جاهز للتوليد</span></div>
+  <div class="prompt-body">
+   <div class="prompt-output" id="output" aria-live="polite">سيظهر البرومبت هنا بعد الضغط على «إنشاء البرومبت».</div>
+   <div class="actions">
+    <button class="btn primary" id="copy">📋 نسخ البرومبت</button>
+    <button class="btn secondary" id="generate">✨ إنشاء البرومبت</button>
+    <button class="btn tertiary" id="clear">مسح</button>
+   </div>
+  </div>
+ </section>
+ <section class="section tools">
+  <h3>استخدم البرومبت مع:</h3>
+  <div class="ai-grid">
+   <div class="ai"><b>◎</b>ChatGPT</div><div class="ai"><b>✦</b>Gemini</div><div class="ai"><b>✳</b>Claude</div><div class="ai"><b>🤖</b>أي أداة أخرى</div>
+  </div>
+  <p class="hint">انسخ البرومبت، ثم الصقه في أداة الذكاء الاصطناعي. أرفق ملف الدرس هناك إذا أردت أن يعتمد التقييم عليه.</p>
+ </section>
+ <section class="help-card">💡 <b>نصيحة:</b> كلما كانت الأهداف التعليمية ومحتويات الدرس أوضح، كانت الأسئلة أكثر دقة وارتباطاً بما تعلّمه الطلاب.</section>
+</aside>
+</div>
+<footer class="footer">EduAssess AI · أداة مجانية لمساندة المعلمين في تصميم التقييمات التعليمية<br>تصميم وتطوير <a href="https://www.linkedin.com/in/ahmad-abdullah-889874156/" target="_blank" rel="noopener">Ahmad Abdullah</a> · Mathematics Educator | Certified Robotics Trainer</footer>
+<div class="toast" id="toast">تم نسخ البرومبت بنجاح ✓</div>
+<script>
+const $=id=>document.getElementById(id);
+let assessment='ورقة عمل';
+document.querySelectorAll('#assessmentTiles .tile').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#assessmentTiles .tile').forEach(x=>x.classList.remove('active'));btn.classList.add('active');assessment=btn.dataset.value;}));
+function selected(container){return [...document.querySelectorAll(container+' input:checked')].map(x=>x.value)}
+function val(id){return $(id).value.trim()}
+function buildPrompt(){
+ const lesson=val('lesson'); if(!lesson){$('lesson').focus();toast('يرجى إدخال عنوان الدرس أولاً');return ''}
+ const questions=selected('#questionTypes'); const blooms=selected('.bloom');
+ if(!questions.length){toast('اختر نوعاً واحداً من الأسئلة على الأقل');return ''}
+ const n=Math.max(1,Math.min(100,Number(val('count'))||10)), marks=Math.max(1,Math.min(500,Number(val('marks'))||20));
+ const opts=[];
+ if($('answerKey').checked)opts.push('أنشئ نموذج إجابة منفصلاً وواضحاً بعد نسخة الطالب.');
+ if($('solutions').checked)opts.push('قدّم حلولاً خطوة بخطوة للمسائل الحسابية أو التطبيقية، مع التحقق من النتائج.');
+ if($('rubric').checked)opts.push('أضف سلّم تصحيح (Rubric) بمعايير واضحة ومستويات أداء وتوزيع علامات.');
+ if($('differentiate').checked)opts.push('راعِ الفروق الفردية، وقدّم تدرجاً مناسباً في مستوى التحدي أو أسئلة دعم وإثراء.');
+ if($('h具体').checked)opts.push('ضمّن أسئلة تفكير من مستويات عليا (HOTS) تتطلب التحليل والاستدلال والتبرير والإبداع.');
+ if($('graphics').checked)opts.push('أدرج رسوماً أو مخططات أو جداول عند الحاجة، وتأكد من وضوحها ودقتها.');
+ if($('studentInfo').checked)opts.push('ضع في أعلى الورقة حقولاً لاسم الطالب والصف والشعبة والتاريخ.');
+ if($('pageNumbers').checked)opts.push('أضف تعليمات واضحة وترقيم صفحات مناسباً.');
+ if($('noDuplicates').checked)opts.push('تجنب تكرار الأفكار أو أنماط الأسئلة، واجعل لكل سؤال هدفاً واضحاً.');
+ if($('alignObjectives').checked)opts.push('اربط كل سؤال بهدف تعليمي محدد، وتأكد من تغطية الأهداف المذكورة.');
+ const objectives=val('objectives'), source=val('source'), notes=val('notes');
+ let p=`تصرّف بصفتك معلماً خبيراً في مادة ${val('subject')} ومتخصصاً في تصميم أدوات القياس والتقويم التربوي.\n\nالمهمة:\nأنشئ ${assessment} تعليمية متقنة حول درس «${lesson}» لطلاب ${val('grade')} ضمن ${val('stage')}.\n\nبيانات التقييم:\n- المادة: ${val('subject')}\n- عنوان الدرس: ${lesson}\n- لغة الورقة: ${val('language')}\n- مستوى الطلاب: ${val('level')}\n- عدد الأسئلة المطلوب: ${n}\n- العلامة الكلية: ${marks}\n- أنواع الأسئلة: ${questions.join('، ')}\n- المستويات المعرفية المستهدفة وفق تصنيف بلوم: ${blooms.length?blooms.join('، '):'اختر المستويات المناسبة لطبيعة الدرس'}\n- الصعوبة: ${val('difficulty')}\n- مستوى التفصيل: ${val('detail')}\n\n`;
+ if(objectives)p+=`الأهداف التعليمية:\n${objectives}\n\n`;
+ if(source)p+=`المصدر التعليمي الذي يجب الاعتماد عليه:\n${source}\n\n`;
+ else p+=`المصدر التعليمي:\nاعتمد على محتوى الدرس الذي سأرفقه أو أقدمه في هذه المحادثة. إذا لم أرفق مصدراً، استخدم المعرفة التعليمية الموثوقة المناسبة للصف، وصرّح بأي افتراض ضروري.\n\n`;
+ p+=`متطلبات إعداد الورقة:\n1. أنشئ ${n} سؤالاً مناسباً للعمر والمستوى، ووزّع العلامات بحيث يكون مجموعها ${marks} علامة بالضبط.\n2. نوّع الأسئلة وفق الأنواع المحددة، مع توزيع منطقي لعدد الأسئلة على كل نوع.\n3. اجعل صياغة الأسئلة دقيقة وواضحة وغير ملتبسة، وتجنب المعلومات غير المناسبة للمرحلة العمرية.\n4. اكتب تعليمات قصيرة ومباشرة للطالب، واترك مساحة كافية للإجابة والحل.\n5. استخدم لغة سليمة ومصطلحات متوافقة مع لغة الورقة المختارة.\n6. وزّع الأسئلة على المستويات المعرفية المحددة، مع مراعاة الأهداف التعليمية.\n7. احرص على صحة المعلومات والحسابات والرسوم والبيانات.\n\nخيارات التنسيق:\n- حجم الصفحة: ${val('paper')}.\n- نمط التصميم: ${val('style')}.\n- اجعل التنسيق منظماً واحترافياً وسهل القراءة والطباعة، مع عناوين واضحة ومسافات مناسبة.\n${opts.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\n`;
+ if(notes)p+=`تعليمات إضافية من المعلم:\n${notes}\n\n`;
+ p+=`ضبط الجودة قبل التسليم:\n- راجع صحة كل سؤال وإجابته، وتأكد من عدم وجود غموض أو أكثر من إجابة صحيحة غير مقصودة.\n- تحقق من أن مجموع العلامات يساوي ${marks} تماماً، وأن العلامة المخصصة لكل سؤال ظاهرة.\n- طابق نموذج الإجابة مع أرقام الأسئلة وصيغتها النهائية.\n- لا تخترع محتوى وتنسبه إلى المصدر المرفق. إذا كانت معلومة لازمة غير موجودة في المصدر، فنبه إلى ذلك بوضوح.\n- راجع الإملاء واللغة وتناسق التنسيق قبل إخراج النسخة النهائية.\n\nطريقة التسليم:\nقدّم أولاً نسخة الطالب جاهزة للطباعة، ثم نموذج الإجابة والتصحيح في قسم منفصل لا يظهر ضمن نسخة الطالب. وإذا كانت بيئتك تدعم إنشاء الملفات، أنشئ نسخة Word قابلة للتحرير ونسخة PDF جاهزة للطباعة. وإلا فاعرض المحتوى بتنسيق منظم يمكن نسخه إلى Word بسهولة.\n\nابدأ بإعداد التقييم مباشرة، ولا تكتفِ بشرح ما ستفعله.`;
+ return p;
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+$('generate').addEventListener('click',()=>{let p=buildPrompt();if(p){$('output').textContent=p;$('status').textContent='تم إنشاء البرومبت ✓'}});
+$('copy').addEventListener('click',async()=>{let t=$('output').textContent;if(!t||t.startsWith('سيظهر البرومبت')){let p=buildPrompt();if(!p)return;$('output').textContent=p;t=p}$('status').textContent='جاهز للنسخ';try{await navigator.clipboard.writeText(t);toast('تم نسخ البرومبت بنجاح ✓')}catch(e){let area=document.createElement('textarea');area.value=t;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();toast('تم نسخ البرومبت ✓')}});
+$('clear').addEventListener('click',()=>{$('output').textContent='سيظهر البرومبت هنا بعد الضغط على «إنشاء البرومبت».';$('status').textContent='جاهز للتوليد';toast('تم مسح البرومبت')});
+</script>
+</body>
+</html>
